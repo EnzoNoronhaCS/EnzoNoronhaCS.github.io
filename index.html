@@ -12,366 +12,436 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script>
+try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}
+</script>
 <style>
 :root{
-  --papel:#f8f1e7;
-  --papel-2:#efe5d6;
-  --tinta:#0f4c5c;
-  --tinta-funda:#0a343f;
-  --mar:#1b7f79;
+  --fundo:#f3ece1;
+  --superficie:#fffaf3;
+  --superficie-2:#e9e0d1;
+  --titulo:#0f4c5c;
+  --texto:#27332f;
+  --suave:#5b6662;
+  --linha:#dcd0be;
+  --petroleo:#0f4c5c;
+  --petroleo-fundo:#0b3a46;
   --ambar:#e3a72f;
-  --texto:#1d2a2e;
-  --texto-suave:#4f5f63;
-  --linha:#d8cbb8;
+  --coral:#e0714f;
+  --salvia:#7fa37a;
+  --ceu:#6fa3bf;
+  --ambar-t:#8a5d0b;
+  --coral-t:#a3432a;
+  --salvia-t:#3d6739;
+  --ceu-t:#2c6381;
+  --spot:rgba(227,167,47,.12);
+  --sombra:0 1px 2px rgba(40,30,15,.06),0 8px 24px -12px rgba(40,30,15,.18);
   --mono:"JetBrains Mono",ui-monospace,monospace;
   --grot:"Bricolage Grotesque",system-ui,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
   --spot-x:50%;
-  --spot-y:30%;
+  --spot-y:20%;
+  color-scheme:light;
+}
+:root[data-tema="escuro"]{
+  --fundo:#13252c;
+  --superficie:#1a2f37;
+  --superficie-2:#1f3841;
+  --titulo:#f1e8d9;
+  --texto:#d8d1c4;
+  --suave:#9db0ac;
+  --linha:#2c4650;
+  --petroleo-fundo:#0d1d23;
+  --ambar-t:#f0c463;
+  --coral-t:#f1a184;
+  --salvia-t:#a9cca3;
+  --ceu-t:#9fc8de;
+  --spot:rgba(111,163,191,.10);
+  --sombra:0 1px 2px rgba(0,0,0,.25),0 10px 28px -14px rgba(0,0,0,.55);
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-tema="claro"]){
+    --fundo:#13252c;--superficie:#1a2f37;--superficie-2:#1f3841;
+    --titulo:#f1e8d9;--texto:#d8d1c4;--suave:#9db0ac;--linha:#2c4650;
+    --petroleo-fundo:#0d1d23;
+    --ambar-t:#f0c463;--coral-t:#f1a184;--salvia-t:#a9cca3;--ceu-t:#9fc8de;
+    --spot:rgba(111,163,191,.10);
+    --sombra:0 1px 2px rgba(0,0,0,.25),0 10px 28px -14px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{
   font-family:var(--grot);
-  background:var(--papel);
+  background:var(--fundo);
   color:var(--texto);
-  font-size:17px;
-  line-height:1.6;
+  font-size:17px;line-height:1.65;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
+  transition:background .35s var(--ease),color .35s var(--ease);
 }
 body::before{
-  content:"";
-  position:fixed;inset:0;
-  pointer-events:none;
-  z-index:0;
-  background:radial-gradient(520px circle at var(--spot-x) var(--spot-y),rgba(227,167,47,.13),transparent 60%);
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(480px circle at var(--spot-x) var(--spot-y),var(--spot),transparent 65%);
   transition:opacity .4s var(--ease);
 }
 body.sem-spot::before{opacity:0}
 a{color:inherit}
 img,svg,canvas{display:block}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:6px}
 .pular{
-  position:absolute;left:16px;top:-60px;
-  background:var(--tinta);color:var(--papel);
-  padding:10px 16px;border-radius:6px;z-index:100;
+  position:absolute;left:16px;top:-60px;z-index:100;
+  background:var(--petroleo);color:#f8f1e7;
+  padding:10px 16px;border-radius:8px;
   font-family:var(--mono);font-size:14px;text-decoration:none;
   transition:top .2s var(--ease);
 }
 .pular:focus{top:12px}
-:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1160px,100% - clamp(40px,8vw,96px));margin-inline:auto}
 
 .nav{
   position:sticky;top:0;z-index:50;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:18px clamp(20px,5vw,64px);
-  transition:background .3s var(--ease),box-shadow .3s var(--ease),padding .3s var(--ease);
+  transition:background .3s var(--ease),box-shadow .3s var(--ease);
 }
 .nav.rolou{
-  background:rgba(248,241,231,.92);
-  backdrop-filter:saturate(1.2) blur(8px);
-  -webkit-backdrop-filter:saturate(1.2) blur(8px);
+  background:color-mix(in srgb,var(--fundo) 88%,transparent);
+  backdrop-filter:saturate(1.2) blur(10px);
+  -webkit-backdrop-filter:saturate(1.2) blur(10px);
   box-shadow:0 1px 0 var(--linha);
-  padding-top:12px;padding-bottom:12px;
 }
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:14px 0}
 .marca{
-  font-family:var(--mono);font-weight:600;font-size:15px;
-  text-decoration:none;color:var(--tinta);
   display:flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-weight:600;font-size:15px;
+  text-decoration:none;color:var(--titulo);margin-right:auto;
 }
 .marca b{
-  display:grid;place-items:center;
-  width:34px;height:34px;border-radius:8px;
-  background:var(--tinta);color:var(--papel);font-size:13px;
+  display:grid;place-items:center;width:36px;height:36px;border-radius:10px;
+  background:var(--petroleo);color:#f8f1e7;font-size:13px;
+  transition:transform .3s var(--ease);
 }
-.nav ul{display:flex;gap:4px;list-style:none}
+.marca:hover b{transform:rotate(-8deg)}
+.nav ul{display:flex;gap:2px;list-style:none}
 .nav ul a{
-  font-family:var(--mono);font-size:13.5px;text-decoration:none;
-  color:var(--texto-suave);padding:8px 12px;border-radius:6px;
-  position:relative;transition:color .2s var(--ease);
+  display:block;font-family:var(--mono);font-size:13.5px;text-decoration:none;
+  color:var(--suave);padding:8px 12px;border-radius:8px;
+  transition:color .2s var(--ease),background .2s var(--ease);
 }
-.nav ul a::after{
-  content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;
-  background:var(--ambar);transform:scaleX(0);transform-origin:left;
-  transition:transform .25s var(--ease);
+.nav ul a:hover{color:var(--titulo);background:var(--superficie-2)}
+.nav ul a.ativo{color:var(--titulo);background:color-mix(in srgb,var(--ambar) 28%,transparent)}
+.acoes-nav{display:flex;align-items:center;gap:6px}
+.icone{
+  display:grid;place-items:center;width:38px;height:38px;border-radius:10px;
+  border:1px solid var(--linha);background:var(--superficie);color:var(--titulo);
+  cursor:pointer;text-decoration:none;
+  transition:border-color .2s var(--ease),transform .2s var(--ease),background .2s var(--ease);
 }
-.nav ul a:hover,.nav ul a.ativo{color:var(--tinta)}
-.nav ul a:hover::after,.nav ul a.ativo::after{transform:scaleX(1)}
+.icone:hover{border-color:var(--ambar);transform:translateY(-2px)}
+.icone svg{width:18px;height:18px}
+.icone .lua{display:none}
+:root[data-tema="escuro"] .icone .sol{display:none}
+:root[data-tema="escuro"] .icone .lua{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-tema="claro"]) .icone .sol{display:none}
+  :root:not([data-tema="claro"]) .icone .lua{display:block}
+}
+.nav .chamar{
+  font-family:var(--mono);font-size:13.5px;font-weight:600;text-decoration:none;
+  padding:9px 16px;border-radius:999px;background:var(--petroleo);color:#f8f1e7;
+  margin-left:6px;transition:background .2s var(--ease);
+}
+.nav .chamar:hover{background:var(--coral);color:#2a120a}
+.progresso{
+  position:absolute;left:0;bottom:0;height:3px;width:100%;
+  background:linear-gradient(90deg,var(--ambar),var(--coral));
+  transform-origin:left;transform:scaleX(var(--lido,0));
+}
 .menu-btn{
-  display:none;background:none;border:1.5px solid var(--tinta);
-  color:var(--tinta);font-family:var(--mono);font-size:13px;
-  padding:7px 12px;border-radius:6px;cursor:pointer;
+  display:none;font-family:var(--mono);font-size:13px;
+  background:var(--superficie);border:1px solid var(--linha);color:var(--titulo);
+  padding:8px 12px;border-radius:10px;cursor:pointer;
 }
 
 main{position:relative;z-index:1}
-.faixa{padding:clamp(72px,11vw,140px) clamp(20px,5vw,64px)}
+.secao{padding:clamp(64px,8vw,104px) 0}
 .rotulo{
-  font-family:var(--mono);font-size:13px;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--mar);
-  display:flex;align-items:center;gap:12px;margin-bottom:28px;
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--suave);margin-bottom:18px;
 }
-.rotulo::before{content:"";width:28px;height:2px;background:var(--ambar)}
+.rotulo i{width:10px;height:10px;border-radius:3px;background:var(--cor,var(--ambar))}
+h2{
+  font-size:clamp(34px,4.6vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1;
+  color:var(--titulo);
+}
+.cabeca{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:44px}
+.cabeca p{max-width:42ch;color:var(--suave)}
 
-.hero{
-  min-height:calc(100vh - 70px);
-  display:grid;
-  grid-template-columns:minmax(0,1.6fr) minmax(260px,1fr);
-  gap:clamp(32px,6vw,96px);
-  align-items:end;
-  padding-top:clamp(40px,8vw,90px);
+.hero{padding:clamp(40px,6vw,76px) 0 clamp(48px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,1fr);gap:clamp(32px,5vw,64px);align-items:center}
+.ola{
+  display:inline-flex;align-items:center;gap:10px;
+  font-family:var(--mono);font-size:13px;color:var(--salvia-t);
+  background:color-mix(in srgb,var(--salvia) 20%,var(--superficie));
+  border:1px solid color-mix(in srgb,var(--salvia) 45%,transparent);
+  padding:6px 12px;border-radius:999px;margin-bottom:26px;
 }
+.ola::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--salvia);animation:pulso 2.4s var(--ease) infinite}
+@keyframes pulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.45}}
 .hero h1{
-  font-size:clamp(56px,11vw,150px);
-  font-weight:800;line-height:.9;letter-spacing:-.045em;
-  color:var(--tinta);
+  font-size:clamp(52px,8.2vw,112px);font-weight:800;line-height:.92;letter-spacing:-.045em;
+  color:var(--titulo);
 }
 .hero h1 span{display:block}
-.hero h1 .seg{color:var(--mar)}
-.hero .linha-cargo{
-  margin-top:28px;font-size:clamp(19px,2.2vw,24px);
-  max-width:30ch;color:var(--texto);
-}
-.hero .linha-cargo strong{font-weight:600;color:var(--tinta)}
-.acoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.hero h1 .seg{color:var(--coral-t)}
+.hero .cargo{margin-top:22px;font-size:clamp(18px,1.8vw,21px);max-width:34ch}
+.hero .cargo strong{color:var(--titulo);font-weight:600}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .btn{
   display:inline-flex;align-items:center;gap:10px;
-  font-family:var(--mono);font-size:14.5px;font-weight:600;
-  padding:15px 24px;border-radius:999px;text-decoration:none;
-  border:2px solid var(--tinta);cursor:pointer;
-  transition:background .25s var(--ease),color .25s var(--ease),transform .35s var(--ease);
+  font-family:var(--mono);font-size:14px;font-weight:600;
+  padding:14px 22px;border-radius:999px;text-decoration:none;cursor:pointer;
+  border:2px solid var(--petroleo);
+  transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .35s var(--ease);
   will-change:transform;
 }
 .btn .seta{transition:transform .25s var(--ease)}
 .btn:hover .seta{transform:translateX(4px)}
-.btn-cheio{background:var(--tinta);color:var(--papel)}
-.btn-cheio:hover{background:var(--tinta-funda)}
-.btn-vazio{background:transparent;color:var(--tinta)}
-.btn-vazio:hover{background:var(--tinta);color:var(--papel)}
+.btn-cheio{background:var(--petroleo);color:#f8f1e7}
+.btn-cheio:hover{background:var(--coral);border-color:var(--coral);color:#2a120a}
+.btn-vazio{background:transparent;color:var(--titulo);border-color:var(--titulo)}
+.btn-vazio:hover{background:var(--ambar);border-color:var(--ambar);color:#2b1d02}
 .btn:active{transform:scale(.97)}
 
-.ficha{
-  border-top:2px solid var(--tinta);
-  font-family:var(--mono);font-size:14px;
+.painel{display:grid;gap:14px}
+.bloco{
+  background:var(--superficie);border:1px solid var(--linha);border-radius:18px;
+  padding:22px 24px;box-shadow:var(--sombra);
 }
-.ficha div{
-  display:grid;grid-template-columns:96px 1fr;gap:16px;
-  padding:14px 0;border-bottom:1px solid var(--linha);
+.ficha{font-family:var(--mono);font-size:13.5px}
+.ficha div{display:grid;grid-template-columns:18px 84px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--linha)}
+.ficha div:last-child{border-bottom:none;padding-bottom:0}
+.ficha div:first-child{padding-top:0}
+.ficha i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.ficha dt{color:var(--suave)}
+.ficha dd{color:var(--titulo);font-weight:600}
+.agora{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
 }
-.ficha dt{color:var(--texto-suave)}
-.ficha dd{color:var(--tinta);font-weight:600}
-.ficha .vivo{display:inline-flex;align-items:center;gap:8px}
-.ficha .vivo::before{
-  content:"";width:8px;height:8px;border-radius:50%;background:var(--mar);
-  animation:pulso 2.4s var(--ease) infinite;
-}
-@keyframes pulso{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.4}}
+.agora .bloco{padding:18px 20px;border-top:4px solid var(--c)}
+.agora small{display:block;font-family:var(--mono);font-size:12px;color:var(--suave);margin-bottom:6px}
+.agora strong{font-size:17px;line-height:1.25;color:var(--titulo);font-weight:600}
 
-.sobre{
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);
-  gap:clamp(32px,6vw,96px);
-  border-top:1px solid var(--linha);
+.stack{
+  display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(40px,5vw,56px);
+  padding-top:24px;border-top:1px solid var(--linha);
 }
-.sobre .grande{
-  font-size:clamp(30px,4vw,50px);font-weight:600;line-height:1.08;
-  letter-spacing:-.025em;color:var(--tinta);
+.stack span{
+  font-family:var(--mono);font-size:13px;padding:7px 13px;border-radius:999px;
+  background:color-mix(in srgb,var(--c) 18%,var(--superficie));
+  border:1px solid color-mix(in srgb,var(--c) 40%,transparent);
+  color:var(--titulo);
+  transition:transform .2s var(--ease);
 }
-.sobre .grande em{font-style:normal;background:linear-gradient(transparent 62%,rgba(227,167,47,.55) 62%)}
-.sobre p+p{margin-top:18px}
-.sobre .texto{max-width:60ch;color:var(--texto)}
-.fatos{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  margin-top:44px;border-top:2px solid var(--tinta);
-}
-.fatos div{padding:20px 18px 0 0}
-.fatos b{
-  display:block;font-size:clamp(34px,4vw,48px);font-weight:800;
-  color:var(--tinta);letter-spacing:-.03em;line-height:1;
-}
-.fatos span{font-family:var(--mono);font-size:13px;color:var(--texto-suave)}
+.stack span:hover{transform:translateY(-2px)}
+.stack em{font-style:normal;font-family:var(--mono);font-size:12.5px;color:var(--suave);align-self:center;margin-right:6px}
 
-.projetos{background:var(--tinta);color:var(--papel)}
-.projetos .rotulo{color:var(--ambar)}
-.projetos h2,.construcao h2,.formacao h2,.contato h2{
-  font-size:clamp(38px,6vw,76px);font-weight:800;
-  letter-spacing:-.04em;line-height:.95;max-width:16ch;
+.sobre{background:var(--superficie-2)}
+.sobre .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,64px);align-items:start}
+.sobre .frase{font-size:clamp(26px,3vw,36px);font-weight:600;line-height:1.15;letter-spacing:-.02em;color:var(--titulo);margin-bottom:24px}
+.sobre .frase em{font-style:normal;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--ambar) 55%,transparent) 60%)}
+.sobre .texto p{max-width:58ch}
+.sobre .texto p+p{margin-top:16px}
+.fatos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fato{
+  border-radius:18px;padding:22px;
+  background:color-mix(in srgb,var(--c) 20%,var(--superficie));
+  border:1px solid color-mix(in srgb,var(--c) 38%,transparent);
+  transition:transform .3s var(--ease);
 }
-.projetos .intro{
-  display:flex;justify-content:space-between;align-items:end;
-  gap:32px;flex-wrap:wrap;margin-bottom:56px;
-}
-.projetos .intro p{max-width:38ch;color:#c9ddd9}
+.fato:hover{transform:translateY(-3px)}
+.fato b{display:block;font-size:clamp(32px,3.4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--titulo)}
+.fato span{display:block;margin-top:8px;font-family:var(--mono);font-size:12.5px;color:var(--suave)}
+.fato.largo{grid-column:span 2;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.fato.largo span{margin-top:0;text-align:right}
 
 .destaque{
-  display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
-  background:var(--tinta-funda);border-radius:18px;overflow:hidden;
-  margin-bottom:22px;
+  display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+  background:var(--superficie);border:1px solid var(--linha);border-radius:22px;
+  overflow:hidden;box-shadow:var(--sombra);margin-bottom:18px;
 }
-.destaque .tela{
-  background:#071f26;position:relative;min-height:360px;
-  border-right:1px solid rgba(248,241,231,.08);
-}
+.destaque .tela{background:#0b2a32;position:relative;min-height:340px}
 .destaque canvas{position:absolute;inset:0;width:100%;height:100%}
-.destaque .tela small{
-  position:absolute;left:18px;bottom:14px;
-  font-family:var(--mono);font-size:12px;color:#7fa9a3;
-}
-.destaque .info{padding:clamp(26px,4vw,48px);display:flex;flex-direction:column}
+.destaque .tela small{position:absolute;left:18px;bottom:14px;font-family:var(--mono);font-size:12px;color:#8fb6b0}
+.destaque .info{padding:clamp(24px,3.5vw,42px);display:flex;flex-direction:column;border-top:5px solid var(--ambar)}
 
 .cartao{
   --rx:0deg;--ry:0deg;
   transform:perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
-  transition:transform .45s var(--ease),border-color .3s var(--ease);
+  transition:transform .45s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
   will-change:transform;
 }
-.cartao.movendo{transition:transform .08s linear,border-color .3s var(--ease)}
-
-.num{font-family:var(--mono);font-size:13px;color:var(--ambar);margin-bottom:14px}
-.cartao h3{
-  font-size:clamp(25px,2.6vw,34px);font-weight:800;
-  letter-spacing:-.025em;line-height:1.05;margin-bottom:14px;
+.cartao.movendo{transition:transform .08s linear,border-color .3s var(--ease),box-shadow .3s var(--ease)}
+.tipo{
+  display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+  font-family:var(--mono);font-size:12px;color:var(--ct,var(--suave));margin-bottom:12px;
 }
-.cartao p{color:#c9ddd9}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px;list-style:none}
+.tipo b{font-weight:600}
+.cartao h3{font-size:clamp(23px,2.2vw,29px);font-weight:800;letter-spacing:-.025em;line-height:1.08;color:var(--titulo);margin-bottom:10px}
+.cartao p{color:var(--suave);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 22px;list-style:none}
 .tags li{
-  font-family:var(--mono);font-size:12px;
-  padding:5px 10px;border-radius:999px;
-  border:1px solid rgba(248,241,231,.25);color:var(--papel);
+  font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--c,var(--ambar)) 18%,var(--superficie));
+  color:var(--titulo);
 }
-.links{display:flex;flex-wrap:wrap;gap:20px;margin-top:auto}
+.links{display:flex;flex-wrap:wrap;gap:18px;margin-top:auto}
 .links a{
-  font-family:var(--mono);font-size:13.5px;font-weight:600;
-  text-decoration:none;color:var(--papel);
-  border-bottom:2px solid var(--ambar);padding-bottom:3px;
-  transition:color .2s var(--ease),border-color .2s var(--ease);
+  font-family:var(--mono);font-size:13.5px;font-weight:600;text-decoration:none;color:var(--titulo);
+  border-bottom:2px solid var(--c,var(--ambar));padding-bottom:2px;
+  transition:color .2s var(--ease);
 }
-.links a:hover{color:var(--ambar)}
-
-.grade-proj{
-  display:grid;grid-template-columns:repeat(12,1fr);gap:22px;
+.links a:hover{color:var(--ct,var(--ambar-t))}
+.grade{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.grade .cartao{
+  grid-column:span 2;display:flex;flex-direction:column;
+  background:var(--superficie);border:1px solid var(--linha);border-radius:20px;
+  padding:clamp(22px,2.6vw,30px);box-shadow:var(--sombra);
+  border-top:5px solid var(--c);
 }
-.grade-proj .cartao{
-  grid-column:span 4;
-  border:1px solid rgba(248,241,231,.16);border-radius:18px;
-  padding:clamp(24px,3vw,34px);
-  display:flex;flex-direction:column;
-}
-.grade-proj .cartao:hover{border-color:var(--ambar)}
-.grade-proj .cartao.largo{grid-column:span 7}
-.grade-proj .cartao.medio{grid-column:span 5}
+.grade .cartao:hover{border-color:var(--c);box-shadow:0 18px 40px -20px color-mix(in srgb,var(--c) 70%,transparent)}
+.grade .cartao.largo{grid-column:span 3}
 .no-ar{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--mono);font-size:12px;color:var(--ambar);margin-bottom:12px;
+  font-family:var(--mono);font-size:11.5px;font-weight:600;
+  background:var(--c);color:#2a120a;padding:2px 8px;border-radius:999px;
 }
-.no-ar::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ambar)}
 
-.construcao{
-  display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);
-  gap:clamp(32px,6vw,96px);
-}
-.construcao .lado p{margin-top:22px;color:var(--texto-suave);max-width:36ch}
-.fila{list-style:none;border-top:2px solid var(--tinta)}
+.construcao{background:var(--superficie-2)}
+.construcao .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(32px,5vw,64px);align-items:start}
+.construcao .lado{position:sticky;top:110px}
+.construcao .lado p{margin-top:18px;color:var(--suave);max-width:34ch}
+.legenda{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;font-family:var(--mono);font-size:12.5px;color:var(--suave)}
+.legenda span{display:inline-flex;align-items:center;gap:7px}
+.legenda i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.fila{list-style:none;display:grid;gap:12px}
 .fila li{
-  display:grid;grid-template-columns:56px minmax(0,1fr) auto;
-  gap:20px;align-items:start;
-  padding:24px 0;border-bottom:1px solid var(--linha);
-  transition:background .25s var(--ease),padding .25s var(--ease);
+  display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:16px;align-items:start;
+  background:var(--superficie);border:1px solid var(--linha);border-left:5px solid var(--c);
+  border-radius:16px;padding:20px 22px;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease);
 }
-.fila li:hover{background:var(--papel-2);padding-left:14px;padding-right:14px}
-.fila .ord{font-family:var(--mono);font-size:14px;color:var(--mar);padding-top:4px}
-.fila h3{font-size:21px;font-weight:600;color:var(--tinta);letter-spacing:-.01em}
-.fila p{font-size:15.5px;color:var(--texto-suave);margin-top:4px}
-.fila .pilha{font-family:var(--mono);font-size:12.5px;color:var(--tinta);margin-top:10px}
+.fila li:hover{transform:translateX(6px);box-shadow:var(--sombra)}
+.fila .ord{font-family:var(--mono);font-size:14px;font-weight:600;color:var(--ct);padding-top:3px}
+.fila h3{font-size:20px;font-weight:600;color:var(--titulo);letter-spacing:-.01em;line-height:1.25}
+.fila p{font-size:15.5px;color:var(--suave);margin-top:4px}
+.fila .pilha{font-family:var(--mono);font-size:12.5px;color:var(--ct);margin-top:10px}
 .estado{
   font-family:var(--mono);font-size:12px;white-space:nowrap;
-  padding:5px 10px;border-radius:999px;
-  border:1.5px dashed var(--mar);color:var(--mar);
+  padding:4px 10px;border-radius:999px;border:1.5px dashed var(--linha);color:var(--suave);
 }
-.estado.prox{border-style:solid;background:var(--ambar);border-color:var(--ambar);color:var(--tinta-funda);font-weight:600}
+.estado.prox{border:1.5px solid var(--ambar);background:var(--ambar);color:#2b1d02;font-weight:600}
 
-.formacao{background:var(--papel-2)}
-.linha-tempo{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:0;margin-top:56px;position:relative;
-}
+.linha-tempo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative;padding-top:30px}
 .linha-tempo::before{
-  content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--tinta);
-  transform-origin:left;transform:scaleX(var(--progresso,0));
-  transition:transform 1.2s var(--ease);
+  content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;
+  background:linear-gradient(90deg,var(--coral),var(--salvia),var(--ceu));
+  transform-origin:left;transform:scaleX(var(--progresso,0));transition:transform 1.2s var(--ease);
 }
-.linha-tempo article{padding:40px 28px 0 0;position:relative}
+.linha-tempo article{
+  position:relative;background:var(--superficie);border:1px solid var(--linha);
+  border-radius:18px;padding:22px 24px;box-shadow:var(--sombra);
+}
 .linha-tempo article::before{
-  content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;
-  background:var(--papel-2);border:3px solid var(--tinta);
+  content:"";position:absolute;top:-30px;left:0;width:16px;height:16px;border-radius:50%;
+  background:var(--c);border:3px solid var(--fundo);
 }
-.linha-tempo .quando{font-family:var(--mono);font-size:13px;color:var(--mar)}
-.linha-tempo h3{font-size:23px;font-weight:600;color:var(--tinta);margin:8px 0;letter-spacing:-.015em;line-height:1.15}
-.linha-tempo p{font-size:15.5px;color:var(--texto-suave);max-width:34ch}
+.linha-tempo .quando{
+  display:inline-block;font-family:var(--mono);font-size:12px;font-weight:600;
+  padding:3px 9px;border-radius:999px;color:var(--ct);
+  background:color-mix(in srgb,var(--c) 20%,var(--superficie));
+}
+.linha-tempo h3{font-size:20px;font-weight:600;color:var(--titulo);margin:12px 0 6px;letter-spacing:-.01em;line-height:1.25}
+.linha-tempo p{font-size:15.5px;color:var(--suave)}
 
-.contato{
-  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
-  gap:clamp(32px,6vw,96px);align-items:end;
+.contato .caixa{
+  background:var(--petroleo-fundo);color:#e9e2d5;border-radius:26px;
+  padding:clamp(32px,5vw,64px);
+  display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end;
+  position:relative;overflow:hidden;
 }
+.contato .caixa::after{
+  content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;
+  border:40px solid color-mix(in srgb,var(--coral) 35%,transparent);pointer-events:none;
+}
+.contato h2{color:#f8f1e7}
+.contato .rotulo{color:#a9bdb9}
+.contato .sub{margin-top:14px;color:#b9cac6;max-width:40ch}
 .email-grande{
-  display:inline-block;margin-top:36px;
-  font-size:clamp(24px,4.2vw,52px);font-weight:800;letter-spacing:-.03em;
-  color:var(--tinta);text-decoration:none;word-break:break-all;
-  background:linear-gradient(var(--ambar),var(--ambar)) 0 100%/0 6px no-repeat;
+  display:inline-block;margin-top:28px;
+  font-size:clamp(22px,3.2vw,40px);font-weight:800;letter-spacing:-.03em;
+  color:#f8f1e7;text-decoration:none;word-break:break-all;
+  background:linear-gradient(var(--ambar),var(--ambar)) 0 100%/0 5px no-repeat;
   transition:background-size .4s var(--ease);
 }
-.email-grande:hover{background-size:100% 6px}
+.email-grande:hover{background-size:100% 5px}
 .copiar{
-  margin-top:22px;font-family:var(--mono);font-size:13.5px;
-  background:none;border:none;color:var(--mar);cursor:pointer;
-  padding:4px 0;border-bottom:1.5px solid currentColor;
+  display:inline-block;margin-top:18px;font-family:var(--mono);font-size:13.5px;
+  background:none;border:1.5px solid #4c6c72;color:#e9e2d5;cursor:pointer;
+  padding:7px 14px;border-radius:999px;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease);
 }
-.copiar.ok{color:var(--tinta)}
-.canais{list-style:none;border-top:2px solid var(--tinta);font-family:var(--mono)}
+.copiar:hover{border-color:var(--ambar)}
+.copiar.ok{background:var(--salvia);border-color:var(--salvia);color:#14240f}
+.canais{list-style:none;display:grid;gap:10px;position:relative;z-index:1}
 .canais a{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:20px 0;border-bottom:1px solid var(--linha);
-  text-decoration:none;font-size:15px;color:var(--tinta);
-  transition:padding .25s var(--ease),color .2s var(--ease);
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:16px 18px;border-radius:14px;text-decoration:none;
+  font-family:var(--mono);font-size:14.5px;color:#f1eadd;
+  background:rgba(248,241,231,.06);border:1px solid rgba(248,241,231,.12);
+  transition:background .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease);
 }
-.canais a span:last-child{transition:transform .25s var(--ease)}
-.canais a:hover{padding-left:10px;color:var(--mar)}
-.canais a:hover span:last-child{transform:translate(4px,-4px)}
+.canais a span:first-child{display:flex;align-items:center;gap:12px}
+.canais a i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.canais a:hover{background:rgba(248,241,231,.12);border-color:var(--c);transform:translateX(4px)}
 
-footer{
-  position:relative;z-index:1;
-  display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
-  padding:28px clamp(20px,5vw,64px);
-  font-family:var(--mono);font-size:12.5px;color:var(--texto-suave);
-  border-top:1px solid var(--linha);
-}
+footer{position:relative;z-index:1;padding:26px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12.5px;color:var(--suave)}
+footer a{text-decoration:none;border-bottom:1px solid var(--linha)}
+footer a:hover{color:var(--titulo)}
 
-.revela{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.revela{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .revela.visivel{opacity:1;transform:none}
 
-@media (max-width:900px){
-  .hero,.sobre,.construcao,.contato,.destaque{grid-template-columns:1fr}
-  .hero{min-height:auto;align-items:start}
-  .destaque .tela{min-height:280px;border-right:none;border-bottom:1px solid rgba(248,241,231,.08)}
-  .grade-proj .cartao,.grade-proj .cartao.largo,.grade-proj .cartao.medio{grid-column:span 12}
-  .linha-tempo{grid-template-columns:1fr;gap:8px}
-  .linha-tempo::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;transform-origin:top;transform:scaleY(var(--progresso,0))}
-  .linha-tempo article{padding:0 0 28px 40px}
+@media (max-width:1020px){
+  .nav ul a{padding:8px 9px;font-size:13px}
+  .nav .chamar{display:none}
 }
-@media (max-width:720px){
+@media (max-width:900px){
+  .hero .wrap,.sobre .wrap,.construcao .wrap,.destaque,.contato .caixa{grid-template-columns:1fr}
+  .construcao .lado{position:static}
+  .destaque .tela{min-height:260px}
+  .grade .cartao,.grade .cartao.largo{grid-column:span 6}
+  .linha-tempo{grid-template-columns:1fr;padding-top:0;padding-left:30px}
+  .linha-tempo::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,var(--coral),var(--salvia),var(--ceu));transform-origin:top;transform:scaleY(var(--progresso,0))}
+  .linha-tempo article::before{top:24px;left:-30px}
+}
+@media (max-width:760px){
   .menu-btn{display:block}
+  .nav .wrap{flex-wrap:wrap}
+  .nav nav{order:5;width:100%}
   .nav ul{
-    position:absolute;top:100%;left:0;right:0;
-    flex-direction:column;gap:0;
-    background:var(--papel);border-bottom:1px solid var(--linha);
-    padding:8px clamp(20px,5vw,64px) 16px;
-    transform:translateY(-8px);opacity:0;pointer-events:none;
-    transition:opacity .2s var(--ease),transform .2s var(--ease);
+    flex-direction:column;max-height:0;overflow:hidden;
+    transition:max-height .3s var(--ease);
   }
-  .nav.aberto ul{opacity:1;transform:none;pointer-events:auto}
-  .nav ul a{display:block;padding:12px 0}
-  .nav ul a::after{left:0;right:auto;width:28px}
-  .fatos{grid-template-columns:1fr 1fr}
+  .nav.aberto ul{max-height:320px}
+  .nav ul a{padding:12px 6px}
+  .acoes-nav .icone.social{display:none}
+  .agora{grid-template-columns:1fr}
   .fila li{grid-template-columns:40px minmax(0,1fr)}
   .fila .estado{grid-column:2;justify-self:start}
+  .fato.largo{flex-direction:column;align-items:flex-start}
+  .fato.largo span{text-align:left}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -386,247 +456,312 @@ footer{
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="nav" id="nav">
-  <a class="marca" href="#topo" aria-label="Início"><b>EN</b>enzo.noronha</a>
-  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">menu</button>
-  <nav aria-label="Seções">
-    <ul id="menu">
-      <li><a href="#sobre">sobre</a></li>
-      <li><a href="#projetos">projetos</a></li>
-      <li><a href="#construcao">em construção</a></li>
-      <li><a href="#formacao">formação</a></li>
-      <li><a href="#contato">contato</a></li>
-    </ul>
-  </nav>
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Início"><b>EN</b>enzo.noronha</a>
+    <nav aria-label="Seções">
+      <ul id="menu">
+        <li><a href="#sobre">sobre</a></li>
+        <li><a href="#projetos">projetos</a></li>
+        <li><a href="#construcao">em construção</a></li>
+        <li><a href="#formacao">formação</a></li>
+        <li><a href="#contato">contato</a></li>
+      </ul>
+    </nav>
+    <div class="acoes-nav">
+      <a class="icone social" href="https://github.com/EnzoNoronhaCS" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+      <a class="icone social" href="https://www.linkedin.com/in/enzo-noronha-397a703b4/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+      </a>
+      <button class="icone" id="tema" type="button" aria-label="Alternar tema claro e escuro">
+        <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="lua" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu">menu</button>
+      <a class="chamar magnetico" href="#contato">fale comigo</a>
+    </div>
+  </div>
+  <div class="progresso" id="progresso"></div>
 </header>
 
 <main id="conteudo">
-  <section class="faixa hero" id="topo">
-    <div>
-      <p class="rotulo revela">Portfólio · Brasília-DF</p>
-      <h1 class="revela"><span>Enzo</span><span class="seg">Noronha</span></h1>
-      <p class="linha-cargo revela">Desenvolvedor em formação, construindo carreira em <strong>Java backend</strong>.</p>
-      <div class="acoes revela">
-        <a class="btn btn-cheio magnetico" href="#projetos">Ver projetos <span class="seta" aria-hidden="true">→</span></a>
-        <a class="btn btn-vazio magnetico" href="#contato">Falar comigo</a>
-      </div>
-    </div>
-    <dl class="ficha revela">
-      <div><dt>curso</dt><dd>ADS · UniCEUB</dd></div>
-      <div><dt>trabalho</dt><dd>Escola Castelinho da Criança</dd></div>
-      <div><dt>foco</dt><dd>Java · Spring Boot · SQL</dd></div>
-      <div><dt>idiomas</dt><dd>Português · Inglês avançado</dd></div>
-      <div><dt>status</dt><dd class="vivo">aberto a estágio</dd></div>
-    </dl>
-  </section>
-
-  <section class="faixa sobre" id="sobre">
-    <div>
-      <p class="rotulo revela">Sobre</p>
-      <p class="grande revela">Comecei vendo de perto como um <em>sistema</em> sustenta a rotina de um negócio.</p>
-    </div>
-    <div class="texto">
-      <p class="revela">Sou estudante de Análise e Desenvolvimento de Sistemas no UniCEUB, em Brasília. Desde 2022 trabalho na Escola Castelinho da Criança, no Paranoá, como auxiliar técnico: cuido dos contratos e do sistema interno da escola.</p>
-      <p class="revela">Foi lidando com cadastro, prazos e dados de verdade que decidi seguir para o backend. Hoje estudo Java, Spring Boot, bancos relacionais e testes, com o objetivo de trabalhar em sistemas corporativos.</p>
-      <p class="revela">Uso Linux no dia a dia e leio documentação em inglês sem dificuldade.</p>
-      <div class="fatos revela">
-        <div><b>2022</b><span>no mercado de trabalho</span></div>
-        <div><b>ADS</b><span>UniCEUB, em andamento</span></div>
-        <div><b>EN</b><span>inglês avançado</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="faixa projetos" id="projetos">
-    <div class="intro">
+  <section class="hero" id="topo">
+    <div class="wrap">
       <div>
-        <p class="rotulo revela">Projetos</p>
-        <h2 class="revela">O que já está no ar e no GitHub</h2>
+        <p class="ola revela">aberto a estágio em desenvolvimento</p>
+        <h1 class="revela"><span>Enzo</span><span class="seg">Noronha</span></h1>
+        <p class="cargo revela">Desenvolvedor em formação em Brasília, construindo carreira em <strong>Java backend</strong> para sistemas corporativos.</p>
+        <div class="acoes revela">
+          <a class="btn btn-cheio magnetico" href="#projetos">Ver projetos <span class="seta" aria-hidden="true">→</span></a>
+          <a class="btn btn-vazio magnetico" href="#contato">Falar comigo</a>
+        </div>
       </div>
-      <p class="revela">Trabalhos da faculdade, sites feitos para clientes reais e projetos pessoais. Todo o código está aberto.</p>
+      <div class="painel">
+        <dl class="bloco ficha revela">
+          <div style="--c:var(--ceu)"><i></i><dt>curso</dt><dd>ADS · UniCEUB</dd></div>
+          <div style="--c:var(--coral)"><i></i><dt>trabalho</dt><dd>Escola Castelinho da Criança</dd></div>
+          <div style="--c:var(--salvia)"><i></i><dt>foco</dt><dd>Java · Spring Boot · SQL</dd></div>
+          <div style="--c:var(--ambar)"><i></i><dt>idiomas</dt><dd>Português · Inglês avançado</dd></div>
+        </dl>
+        <div class="agora">
+          <div class="bloco revela" style="--c:var(--salvia)"><small>estudando agora</small><strong>Spring Boot e JPA</strong></div>
+          <div class="bloco revela" style="--c:var(--coral)"><small>próximo projeto</small><strong>API REST de gestão escolar</strong></div>
+        </div>
+      </div>
     </div>
-
-    <article class="destaque cartao revela">
-      <div class="tela">
-        <canvas id="epiciclos" aria-label="Animação de epiciclos de Fourier desenhando uma figura" role="img"></canvas>
-        <small>epiciclos de Fourier, ao vivo</small>
+    <div class="wrap">
+      <div class="stack revela">
+        <em>stack</em>
+        <span style="--c:var(--coral)">Java</span>
+        <span style="--c:var(--salvia)">Spring Boot</span>
+        <span style="--c:var(--ceu)">SQL · MySQL</span>
+        <span style="--c:var(--ambar)">Python</span>
+        <span style="--c:var(--ambar)">JavaScript</span>
+        <span style="--c:var(--ceu)">HTML · CSS</span>
+        <span style="--c:var(--coral)">Git · GitHub</span>
+        <span style="--c:var(--salvia)">Linux</span>
       </div>
-      <div class="info">
-        <p class="num">01 · projeto pessoal</p>
-        <h3>Bad Apple!! em Fourier</h3>
-        <p>O clipe Bad Apple!! redesenhado num plano cartesiano com séries de Fourier e epiciclos, sincronizado com a música. Um script em Python converte cada quadro do vídeo em coeficientes; o JavaScript desenha tudo no navegador.</p>
-        <ul class="tags"><li>Python</li><li>JavaScript</li><li>Canvas</li><li>Séries de Fourier</li></ul>
-        <div class="links">
-          <a href="https://github.com/EnzoNoronhaCS/Bad-Apple" target="_blank" rel="noopener">código ↗</a>
-        </div>
-      </div>
-    </article>
-
-    <div class="grade-proj">
-      <article class="cartao largo revela">
-        <p class="no-ar">no ar</p>
-        <p class="num">02 · cliente real</p>
-        <h3>Site da Escola Castelinho da Criança</h3>
-        <p>Site institucional de uma escola infantil no Paranoá-DF, com páginas por segmento, mapa e rotas, mensagens prontas para o WhatsApp, SEO e acessibilidade.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO</li></ul>
-        <div class="links">
-          <a href="https://escolacastelinhodacrianca.com.br/" target="_blank" rel="noopener">ver site ↗</a>
-          <a href="https://github.com/EnzoNoronhaCS/SiteEscolinha" target="_blank" rel="noopener">código ↗</a>
-        </div>
-      </article>
-      <article class="cartao medio revela">
-        <p class="num">03 · POO · UniCEUB</p>
-        <h3>Gerenciador de Contratos</h3>
-        <p>Aplicação desktop para cadastrar contratos, calcular reajustes, gerar alertas de vencimento e prever faturamento, com persistência em CSV.</p>
-        <ul class="tags"><li>Python</li><li>Tkinter</li><li>POO</li></ul>
-        <div class="links">
-          <a href="https://github.com/EnzoNoronhaCS/gerenciador-contratos" target="_blank" rel="noopener">código ↗</a>
-        </div>
-      </article>
-      <article class="cartao revela">
-        <p class="num">04 · acadêmico</p>
-        <h3>Órbita Celulares</h3>
-        <p>Protótipo de gestão para loja de celulares: PDV, estoque por IMEI, ordens de serviço em Kanban e relatórios.</p>
-        <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
-        <div class="links">
-          <a href="https://github.com/EnzoNoronhaCS/OrbitaCelulares" target="_blank" rel="noopener">código ↗</a>
-        </div>
-      </article>
-      <article class="cartao revela">
-        <p class="num">05 · cliente real</p>
-        <h3>Chácara Pôr do Sol</h3>
-        <p>Site de aluguel de espaço para festas, com galeria, contato para negociação e página com o contrato de locação.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-        <div class="links">
-          <a href="https://github.com/EnzoNoronhaCS/SiteChacara" target="_blank" rel="noopener">código ↗</a>
-        </div>
-      </article>
-      <article class="cartao revela">
-        <p class="num">06 · disciplina</p>
-        <h3>Projetos Web</h3>
-        <p>Atividades de Desenvolvimento de Interface, da primeira página em HTML até um portfólio em Bootstrap e Vue.</p>
-        <ul class="tags"><li>HTML</li><li>CSS</li><li>Vue</li></ul>
-        <div class="links">
-          <a href="https://github.com/EnzoNoronhaCS/Projetos_web" target="_blank" rel="noopener">código ↗</a>
-        </div>
-      </article>
     </div>
   </section>
 
-  <section class="faixa construcao" id="construcao">
-    <div class="lado">
-      <p class="rotulo revela">Em construção</p>
-      <h2 class="revela">Próximos projetos</h2>
-      <p class="revela">O que estou construindo para aprofundar Java, Spring Boot e C. Cada item vira link assim que o repositório for publicado.</p>
-    </div>
-    <ol class="fila">
-      <li class="revela">
-        <span class="ord">07</span>
-        <div>
-          <h3>API REST de gestão escolar</h3>
-          <p>API com cadastro, contratos e alertas, testada e documentada, rodando em contêiner.</p>
-          <p class="pilha">Java · Spring Boot · JPA · PostgreSQL · JUnit · Docker</p>
-        </div>
-        <span class="estado prox">próximo</span>
-      </li>
-      <li class="revela">
-        <span class="ord">08</span>
-        <div>
-          <h3>Gerenciador de contratos em Java</h3>
-          <p>Versão desktop executável do gerenciador, reescrita em Java com banco de dados.</p>
-          <p class="pilha">Java · JavaFX · JDBC · JUnit</p>
-        </div>
-        <span class="estado">planejado</span>
-      </li>
-      <li class="revela">
-        <span class="ord">09</span>
-        <div>
-          <h3>Backend do Órbita Celulares</h3>
-          <p>API com login e permissões para o sistema da loja de celulares.</p>
-          <p class="pilha">Spring Boot · Spring Security · JWT</p>
-        </div>
-        <span class="estado">planejado</span>
-      </li>
-      <li class="revela">
-        <span class="ord">10</span>
-        <div>
-          <h3>Estruturas de dados em C</h3>
-          <p>Lista, pilha, fila, árvore binária e tabela hash implementadas do zero, com testes.</p>
-          <p class="pilha">C · Make</p>
-        </div>
-        <span class="estado">planejado</span>
-      </li>
-    </ol>
-  </section>
-
-  <section class="faixa formacao" id="formacao">
-    <p class="rotulo revela">Formação e experiência</p>
-    <h2 class="revela">Caminho até aqui</h2>
-    <div class="linha-tempo" id="linhaTempo">
-      <article class="revela">
-        <p class="quando">2022 — hoje</p>
-        <h3>Auxiliar técnico · Escola Castelinho da Criança</h3>
-        <p>Gestão de contratos e operação do sistema interno da escola.</p>
-      </article>
-      <article class="revela">
-        <p class="quando">em andamento</p>
-        <h3>Análise e Desenvolvimento de Sistemas · UniCEUB</h3>
-        <p>Programação, orientação a objetos, banco de dados, redes e engenharia de requisitos.</p>
-      </article>
-      <article class="revela">
-        <p class="quando">2026</p>
-        <h3>Networking Basics · Cisco Networking Academy</h3>
-        <p>Fundamentos de redes de computadores, com prática no Packet Tracer.</p>
-      </article>
+  <section class="secao sobre" id="sobre">
+    <div class="wrap">
+      <div class="texto">
+        <p class="rotulo revela" style="--cor:var(--coral)"><i></i>Sobre</p>
+        <p class="frase revela">Comecei vendo de perto como um <em>sistema</em> sustenta a rotina de um negócio.</p>
+        <p class="revela">Sou estudante de Análise e Desenvolvimento de Sistemas no UniCEUB, em Brasília. Desde 2022 trabalho na Escola Castelinho da Criança, no Paranoá, como auxiliar técnico: cuido dos contratos e do sistema interno da escola.</p>
+        <p class="revela">Foi lidando com cadastro, prazos e dados de verdade que decidi seguir para o backend. Hoje estudo Java, Spring Boot, bancos relacionais e testes, com o objetivo de trabalhar em sistemas corporativos.</p>
+        <p class="revela">Uso Linux no dia a dia e leio documentação em inglês sem dificuldade.</p>
+      </div>
+      <div class="fatos">
+        <div class="fato revela" style="--c:var(--coral)"><b>2022</b><span>trabalhando com sistemas e contratos</span></div>
+        <div class="fato revela" style="--c:var(--ceu)"><b>ADS</b><span>UniCEUB, em andamento</span></div>
+        <div class="fato revela" style="--c:var(--salvia)"><b>EN</b><span>inglês avançado</span></div>
+        <div class="fato revela" style="--c:var(--ambar)"><b>DF</b><span>Brasília, Paranoá</span></div>
+        <div class="fato largo revela" style="--c:var(--ceu)"><b>Cisco</b><span>Networking Basics · 2026</span></div>
+      </div>
     </div>
   </section>
 
-  <section class="faixa contato" id="contato">
-    <div>
-      <p class="rotulo revela">Contato</p>
-      <h2 class="revela">Vamos conversar</h2>
-      <a class="email-grande revela" href="mailto:enzonoronhacs@gmail.com">enzonoronhacs@gmail.com</a>
-      <div class="revela"><button class="copiar" id="copiar" type="button">copiar email</button></div>
+  <section class="secao" id="projetos">
+    <div class="wrap">
+      <div class="cabeca">
+        <div>
+          <p class="rotulo revela" style="--cor:var(--ambar)"><i></i>Projetos</p>
+          <h2 class="revela">O que já está no ar e no GitHub</h2>
+        </div>
+        <p class="revela">Trabalhos da faculdade, sites feitos para clientes reais e projetos pessoais. Todo o código está aberto.</p>
+      </div>
+
+      <article class="destaque cartao revela" style="--c:var(--ambar);--ct:var(--ambar-t)">
+        <div class="tela">
+          <canvas id="epiciclos" aria-label="Animação de epiciclos de Fourier desenhando uma maçã" role="img"></canvas>
+          <small>epiciclos de Fourier, ao vivo</small>
+        </div>
+        <div class="info">
+          <p class="tipo"><b>01</b> · projeto pessoal</p>
+          <h3>Bad Apple!! em Fourier</h3>
+          <p>O clipe Bad Apple!! redesenhado num plano cartesiano com séries de Fourier e epiciclos, sincronizado com a música. Um script em Python converte cada quadro do vídeo em coeficientes; o JavaScript desenha tudo no navegador.</p>
+          <ul class="tags"><li>Python</li><li>JavaScript</li><li>Canvas</li><li>Séries de Fourier</li></ul>
+          <div class="links"><a href="https://github.com/EnzoNoronhaCS/Bad-Apple" target="_blank" rel="noopener">código ↗</a></div>
+        </div>
+      </article>
+
+      <div class="grade">
+        <article class="cartao largo revela" style="--c:var(--coral);--ct:var(--coral-t)">
+          <p class="tipo"><b>02</b> · cliente real <span class="no-ar">no ar</span></p>
+          <h3>Site da Escola Castelinho da Criança</h3>
+          <p>Site institucional de uma escola infantil no Paranoá-DF, com páginas por segmento, mapa e rotas, mensagens prontas para o WhatsApp, SEO e acessibilidade.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>SEO</li></ul>
+          <div class="links">
+            <a href="https://escolacastelinhodacrianca.com.br/" target="_blank" rel="noopener">ver site ↗</a>
+            <a href="https://github.com/EnzoNoronhaCS/SiteEscolinha" target="_blank" rel="noopener">código ↗</a>
+          </div>
+        </article>
+        <article class="cartao largo revela" style="--c:var(--salvia);--ct:var(--salvia-t)">
+          <p class="tipo"><b>03</b> · POO · UniCEUB</p>
+          <h3>Gerenciador de Contratos</h3>
+          <p>Aplicação desktop para cadastrar contratos, calcular reajustes, gerar alertas de vencimento e prever faturamento, com persistência em CSV.</p>
+          <ul class="tags"><li>Python</li><li>Tkinter</li><li>POO</li></ul>
+          <div class="links"><a href="https://github.com/EnzoNoronhaCS/gerenciador-contratos" target="_blank" rel="noopener">código ↗</a></div>
+        </article>
+        <article class="cartao revela" style="--c:var(--ceu);--ct:var(--ceu-t)">
+          <p class="tipo"><b>04</b> · acadêmico</p>
+          <h3>Órbita Celulares</h3>
+          <p>Protótipo de gestão para loja de celulares: PDV, estoque por IMEI, ordens de serviço em Kanban e relatórios.</p>
+          <ul class="tags"><li>JavaScript</li><li>HTML</li><li>CSS</li></ul>
+          <div class="links"><a href="https://github.com/EnzoNoronhaCS/OrbitaCelulares" target="_blank" rel="noopener">código ↗</a></div>
+        </article>
+        <article class="cartao revela" style="--c:var(--coral);--ct:var(--coral-t)">
+          <p class="tipo"><b>05</b> · cliente real</p>
+          <h3>Chácara Pôr do Sol</h3>
+          <p>Site de aluguel de espaço para festas, com galeria, contato para negociação e página com o contrato de locação.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          <div class="links"><a href="https://github.com/EnzoNoronhaCS/SiteChacara" target="_blank" rel="noopener">código ↗</a></div>
+        </article>
+        <article class="cartao revela" style="--c:var(--ambar);--ct:var(--ambar-t)">
+          <p class="tipo"><b>06</b> · disciplina</p>
+          <h3>Projetos Web</h3>
+          <p>Atividades de Desenvolvimento de Interface, da primeira página em HTML até um portfólio em Bootstrap e Vue.</p>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>Vue</li></ul>
+          <div class="links"><a href="https://github.com/EnzoNoronhaCS/Projetos_web" target="_blank" rel="noopener">código ↗</a></div>
+        </article>
+      </div>
     </div>
-    <ul class="canais revela">
-      <li><a href="https://www.linkedin.com/in/enzo-noronha-397a703b4/" target="_blank" rel="noopener"><span>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="https://github.com/EnzoNoronhaCS" target="_blank" rel="noopener"><span>GitHub</span><span aria-hidden="true">↗</span></a></li>
-      <li><a href="mailto:enzonoronhacs@gmail.com"><span>Email</span><span aria-hidden="true">↗</span></a></li>
-    </ul>
+  </section>
+
+  <section class="secao construcao" id="construcao">
+    <div class="wrap">
+      <div class="lado">
+        <p class="rotulo revela" style="--cor:var(--salvia)"><i></i>Em construção</p>
+        <h2 class="revela">Próximos projetos</h2>
+        <p class="revela">O que estou construindo para aprofundar Java, Spring Boot e C. Cada item vira link assim que o repositório for publicado.</p>
+        <div class="legenda revela">
+          <span style="--c:var(--salvia)"><i></i>Spring Boot</span>
+          <span style="--c:var(--coral)"><i></i>Java</span>
+          <span style="--c:var(--ceu)"><i></i>C</span>
+        </div>
+      </div>
+      <ol class="fila">
+        <li class="revela" style="--c:var(--salvia);--ct:var(--salvia-t)">
+          <span class="ord">07</span>
+          <div>
+            <h3>API REST de gestão escolar</h3>
+            <p>API com cadastro, contratos e alertas, testada e documentada, rodando em contêiner.</p>
+            <p class="pilha">Java · Spring Boot · JPA · PostgreSQL · JUnit · Docker</p>
+          </div>
+          <span class="estado prox">próximo</span>
+        </li>
+        <li class="revela" style="--c:var(--coral);--ct:var(--coral-t)">
+          <span class="ord">08</span>
+          <div>
+            <h3>Gerenciador de contratos em Java</h3>
+            <p>Versão desktop executável do gerenciador, reescrita em Java com banco de dados.</p>
+            <p class="pilha">Java · JavaFX · JDBC · JUnit</p>
+          </div>
+          <span class="estado">planejado</span>
+        </li>
+        <li class="revela" style="--c:var(--salvia);--ct:var(--salvia-t)">
+          <span class="ord">09</span>
+          <div>
+            <h3>Backend do Órbita Celulares</h3>
+            <p>API com login e permissões para o sistema da loja de celulares.</p>
+            <p class="pilha">Spring Boot · Spring Security · JWT</p>
+          </div>
+          <span class="estado">planejado</span>
+        </li>
+        <li class="revela" style="--c:var(--ceu);--ct:var(--ceu-t)">
+          <span class="ord">10</span>
+          <div>
+            <h3>Estruturas de dados em C</h3>
+            <p>Lista, pilha, fila, árvore binária e tabela hash implementadas do zero, com testes.</p>
+            <p class="pilha">C · Make</p>
+          </div>
+          <span class="estado">planejado</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao" id="formacao">
+    <div class="wrap">
+      <div class="cabeca">
+        <div>
+          <p class="rotulo revela" style="--cor:var(--ceu)"><i></i>Formação e experiência</p>
+          <h2 class="revela">Caminho até aqui</h2>
+        </div>
+      </div>
+      <div class="linha-tempo" id="linhaTempo">
+        <article class="revela" style="--c:var(--coral);--ct:var(--coral-t)">
+          <span class="quando">2022 — hoje</span>
+          <h3>Auxiliar técnico · Escola Castelinho da Criança</h3>
+          <p>Gestão de contratos e operação do sistema interno da escola.</p>
+        </article>
+        <article class="revela" style="--c:var(--salvia);--ct:var(--salvia-t)">
+          <span class="quando">em andamento</span>
+          <h3>Análise e Desenvolvimento de Sistemas · UniCEUB</h3>
+          <p>Programação, orientação a objetos, banco de dados, redes e engenharia de requisitos.</p>
+        </article>
+        <article class="revela" style="--c:var(--ceu);--ct:var(--ceu-t)">
+          <span class="quando">2026</span>
+          <h3>Networking Basics · Cisco Networking Academy</h3>
+          <p>Fundamentos de redes de computadores, com prática no Packet Tracer.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao contato" id="contato">
+    <div class="wrap">
+      <div class="caixa revela">
+        <div>
+          <p class="rotulo" style="--cor:var(--coral)"><i></i>Contato</p>
+          <h2>Vamos conversar</h2>
+          <p class="sub">Vagas de estágio, projetos ou só trocar uma ideia sobre backend. Respondo pelo email ou LinkedIn.</p>
+          <a class="email-grande" href="mailto:enzonoronhacs@gmail.com">enzonoronhacs@gmail.com</a>
+          <div><button class="copiar" id="copiar" type="button">copiar email</button></div>
+        </div>
+        <ul class="canais">
+          <li><a href="https://www.linkedin.com/in/enzo-noronha-397a703b4/" target="_blank" rel="noopener" style="--c:var(--ceu)"><span><i></i>LinkedIn</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://github.com/EnzoNoronhaCS" target="_blank" rel="noopener" style="--c:var(--salvia)"><span><i></i>GitHub</span><span aria-hidden="true">↗</span></a></li>
+          <li><a href="mailto:enzonoronhacs@gmail.com" style="--c:var(--ambar)"><span><i></i>Email</span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <span>Enzo Noronha · Brasília-DF</span>
-  <span id="ano">2026</span>
+  <div class="wrap">
+    <span>Enzo Noronha · Brasília-DF · <span id="ano">2026</span></span>
+    <a href="#topo">voltar ao topo ↑</a>
+  </div>
 </footer>
 
 <script>
 (function(){
   var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var toque = window.matchMedia("(hover: none)").matches;
+  var raiz = document.documentElement;
 
   document.getElementById("ano").textContent = new Date().getFullYear();
 
+  var botaoTema = document.getElementById("tema");
+  function temaAtual(){
+    if(raiz.dataset.tema) return raiz.dataset.tema;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro";
+  }
+  botaoTema.addEventListener("click", function(){
+    var novo = temaAtual() === "escuro" ? "claro" : "escuro";
+    raiz.dataset.tema = novo;
+    try{ localStorage.setItem("tema", novo); }catch(e){}
+  });
+
   var nav = document.getElementById("nav");
+  var barra = document.getElementById("progresso");
   var menuBtn = document.getElementById("menuBtn");
-  function aoRolar(){ nav.classList.toggle("rolou", window.scrollY > 24); }
+  function aoRolar(){
+    nav.classList.toggle("rolou", window.scrollY > 16);
+    var total = document.documentElement.scrollHeight - window.innerHeight;
+    barra.style.setProperty("--lido", total > 0 ? Math.min(window.scrollY / total, 1) : 0);
+  }
   aoRolar();
   window.addEventListener("scroll", aoRolar, {passive:true});
+  window.addEventListener("resize", aoRolar);
+  function fecharMenu(){
+    nav.classList.remove("aberto");
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.textContent = "menu";
+  }
   menuBtn.addEventListener("click", function(){
     var aberto = nav.classList.toggle("aberto");
     menuBtn.setAttribute("aria-expanded", aberto);
     menuBtn.textContent = aberto ? "fechar" : "menu";
   });
-  document.querySelectorAll("#menu a").forEach(function(a){
-    a.addEventListener("click", function(){
-      nav.classList.remove("aberto");
-      menuBtn.setAttribute("aria-expanded", "false");
-      menuBtn.textContent = "menu";
-    });
-  });
 
   var links = document.querySelectorAll("#menu a");
-  var secoes = Array.prototype.map.call(links, function(a){ return document.querySelector(a.getAttribute("href")); });
+  links.forEach(function(a){ a.addEventListener("click", fecharMenu); });
   var obsSecao = new IntersectionObserver(function(entradas){
     entradas.forEach(function(e){
       if(e.isIntersecting){
@@ -634,7 +769,11 @@ footer{
       }
     });
   }, {rootMargin:"-45% 0px -50% 0px"});
-  secoes.forEach(function(s){ if(s) obsSecao.observe(s); });
+  links.forEach(function(a){
+    var s = document.querySelector(a.getAttribute("href"));
+    if(s) obsSecao.observe(s);
+  });
+  obsSecao.observe(document.getElementById("topo"));
 
   var revelaveis = document.querySelectorAll(".revela");
   if(reduzir){
@@ -645,11 +784,11 @@ footer{
         if(!e.isIntersecting) return;
         var irmaos = Array.prototype.filter.call(e.target.parentElement.children, function(c){ return c.classList.contains("revela"); });
         var i = Math.max(0, irmaos.indexOf(e.target));
-        e.target.style.transitionDelay = Math.min(i * 80, 400) + "ms";
+        e.target.style.transitionDelay = Math.min(i * 70, 350) + "ms";
         e.target.classList.add("visivel");
         obs.unobserve(e.target);
       });
-    }, {threshold:.12, rootMargin:"0px 0px -6% 0px"});
+    }, {threshold:.1, rootMargin:"0px 0px -5% 0px"});
     revelaveis.forEach(function(el){ obs.observe(el); });
   }
 
@@ -662,11 +801,11 @@ footer{
 
   var copiar = document.getElementById("copiar");
   copiar.addEventListener("click", function(){
-    var feito = function(){
+    function feito(){
       copiar.textContent = "email copiado";
       copiar.classList.add("ok");
       setTimeout(function(){ copiar.textContent = "copiar email"; copiar.classList.remove("ok"); }, 2000);
-    };
+    }
     if(navigator.clipboard){
       navigator.clipboard.writeText("enzonoronhacs@gmail.com").then(feito, function(){ copiar.textContent = "não deu para copiar"; });
     } else {
@@ -676,7 +815,6 @@ footer{
 
   if(!toque && !reduzir){
     document.body.classList.remove("sem-spot");
-    var raiz = document.documentElement;
     window.addEventListener("pointermove", function(e){
       raiz.style.setProperty("--spot-x", e.clientX + "px");
       raiz.style.setProperty("--spot-y", e.clientY + "px");
@@ -689,13 +827,13 @@ footer{
         var r = btn.getBoundingClientRect();
         var x = e.clientX - (r.left + r.width / 2);
         var y = e.clientY - (r.top + r.height / 2);
-        btn.style.transform = "translate(" + x * .28 + "px," + y * .38 + "px)";
+        btn.style.transform = "translate(" + x * .25 + "px," + y * .35 + "px)";
       });
       btn.addEventListener("pointerleave", function(){ btn.style.transform = ""; });
     });
 
     document.querySelectorAll(".cartao").forEach(function(c){
-      var max = c.classList.contains("destaque") ? 3 : 6;
+      var max = c.classList.contains("destaque") ? 2.5 : 5;
       c.addEventListener("pointermove", function(e){
         var r = c.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width - .5;
@@ -723,9 +861,7 @@ footer{
     var dTopo = Math.atan2(Math.sin(t - Math.PI / 2), Math.cos(t - Math.PI / 2));
     var dBase = Math.atan2(Math.sin(t + Math.PI / 2), Math.cos(t + Math.PI / 2));
     var r = 15 - 5.5 * Math.exp(-dTopo * dTopo / .09) - 2.2 * Math.exp(-dBase * dBase / .12);
-    var x = r * Math.cos(t) * 1.08;
-    var y = -r * Math.sin(t) * .96;
-    forma.push({re:x, im:y});
+    forma.push({re:r * Math.cos(t) * 1.08, im:-r * Math.sin(t) * .96});
   }
   var coef = [];
   for(var f = 0; f < N; f++){
@@ -736,17 +872,16 @@ footer{
       im += forma[n].re * Math.sin(ang) + forma[n].im * Math.cos(ang);
     }
     re /= N; im /= N;
-    var freq = f <= N / 2 ? f : f - N;
-    coef.push({freq:freq, amp:Math.hypot(re, im), fase:Math.atan2(im, re)});
+    coef.push({freq:f <= N / 2 ? f : f - N, amp:Math.hypot(re, im), fase:Math.atan2(im, re)});
   }
   coef.sort(function(a, b){ return b.amp - a.amp; });
   coef = coef.slice(0, 32);
 
-  var largura, altura, escala, trilha = [], tempo = 0, visivelCanvas = true;
+  var largura, altura, escala, trilha = [], tempo = 0, canvasVisivel = true;
   function ajustar(){
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var r = canvas.getBoundingClientRect();
-    largura = r.width; altura = r.height;
+    var rc = canvas.getBoundingClientRect();
+    largura = rc.width; altura = rc.height;
     canvas.width = largura * dpr; canvas.height = altura * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     escala = Math.min(largura, altura) / 42;
@@ -757,8 +892,7 @@ footer{
 
   function quadro(){
     ctx.clearRect(0, 0, largura, altura);
-    var cx = largura / 2, cy = altura / 2 + escala;
-    var x = cx, y = cy;
+    var x = largura / 2, y = altura / 2;
     for(var i = 0; i < coef.length; i++){
       var c = coef[i];
       var px = x, py = y;
@@ -766,16 +900,11 @@ footer{
       x += c.amp * escala * Math.cos(a);
       y += c.amp * escala * Math.sin(a);
       if(c.freq === 0) continue;
-      ctx.strokeStyle = "rgba(127,169,163,.28)";
+      ctx.strokeStyle = "rgba(143,182,176,.3)";
       ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(px, py, c.amp * escala, 0, Math.PI * 2);
-      ctx.stroke();
+      ctx.beginPath(); ctx.arc(px, py, c.amp * escala, 0, Math.PI * 2); ctx.stroke();
       ctx.strokeStyle = "rgba(248,241,231,.6)";
-      ctx.beginPath();
-      ctx.moveTo(px, py);
-      ctx.lineTo(x, y);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x, y); ctx.stroke();
     }
     trilha.push({x:x, y:y});
     if(trilha.length > N) trilha.shift();
@@ -787,21 +916,17 @@ footer{
       if(j === 0) ctx.moveTo(trilha[j].x, trilha[j].y); else ctx.lineTo(trilha[j].x, trilha[j].y);
     }
     ctx.stroke();
-    ctx.fillStyle = "#e3a72f";
-    ctx.beginPath();
-    ctx.arc(x, y, 3.5, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.fillStyle = "#e0714f";
+    ctx.beginPath(); ctx.arc(x, y, 3.5, 0, Math.PI * 2); ctx.fill();
     tempo += Math.PI * 2 / N;
   }
 
   if(reduzir){
     for(var p = 0; p < N; p++) quadro();
   } else {
-    new IntersectionObserver(function(entradas){
-      visivelCanvas = entradas[0].isIntersecting;
-    }).observe(canvas);
+    new IntersectionObserver(function(entradas){ canvasVisivel = entradas[0].isIntersecting; }).observe(canvas);
     (function loop(){
-      if(visivelCanvas && !document.hidden) quadro();
+      if(canvasVisivel && !document.hidden) quadro();
       requestAnimationFrame(loop);
     })();
   }

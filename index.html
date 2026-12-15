@@ -26,10 +26,11 @@ try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tem
   --linha:#dcd0be;
   --petroleo:#0f4c5c;
   --petroleo-fundo:#0b3a46;
-  --ambar:#e3a72f;
-  --coral:#e0714f;
-  --salvia:#7fa37a;
-  --ceu:#6fa3bf;
+  --ambar:#ffb524;
+  --coral:#ff6a3d;
+  --salvia:#2fb57a;
+  --ceu:#2d9cdb;
+  --deco-op:.5;
   --ambar-t:#8a5d0b;
   --coral-t:#a3432a;
   --salvia-t:#3d6739;
@@ -58,6 +59,7 @@ try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tem
   --ceu-t:#9fc8de;
   --spot:rgba(111,163,191,.10);
   --sombra:0 1px 2px rgba(0,0,0,.25),0 10px 28px -14px rgba(0,0,0,.55);
+  --deco-op:.28;
   color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){
@@ -68,6 +70,7 @@ try{var t=localStorage.getItem("tema");if(t)document.documentElement.dataset.tem
     --ambar-t:#f0c463;--coral-t:#f1a184;--salvia-t:#a9cca3;--ceu-t:#9fc8de;
     --spot:rgba(111,163,191,.10);
     --sombra:0 1px 2px rgba(0,0,0,.25),0 10px 28px -14px rgba(0,0,0,.55);
+    --deco-op:.28;
     color-scheme:dark;
   }
 }
@@ -220,19 +223,20 @@ h2{
   background:var(--superficie);border:1px solid var(--linha);border-radius:18px;
   padding:22px 24px;box-shadow:var(--sombra);
 }
-.ficha{font-family:var(--mono);font-size:13.5px}
-.ficha div{display:grid;grid-template-columns:18px 84px 1fr;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--linha)}
+.ficha{font-family:var(--mono);font-size:16px}
+.ficha div{display:grid;grid-template-columns:20px 104px 1fr;gap:10px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--linha)}
+.ficha dd{font-size:16.5px}
 .ficha div:last-child{border-bottom:none;padding-bottom:0}
 .ficha div:first-child{padding-top:0}
-.ficha i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+.ficha i{width:14px;height:14px;border-radius:4px;background:var(--c)}
 .ficha dt{color:var(--suave)}
 .ficha dd{color:var(--titulo);font-weight:600}
 .agora{
   display:grid;grid-template-columns:1fr 1fr;gap:14px;
 }
 .agora .bloco{padding:18px 20px;border-top:4px solid var(--c)}
-.agora small{display:block;font-family:var(--mono);font-size:12px;color:var(--suave);margin-bottom:6px}
-.agora strong{font-size:17px;line-height:1.25;color:var(--titulo);font-weight:600}
+.agora small{display:block;font-family:var(--mono);font-size:13px;color:var(--suave);margin-bottom:6px}
+.agora strong{font-size:19px;line-height:1.25;color:var(--titulo);font-weight:600}
 
 .stack{
   display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(40px,5vw,56px);
@@ -410,6 +414,48 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 footer a{text-decoration:none;border-bottom:1px solid var(--linha)}
 footer a:hover{color:var(--titulo)}
 
+.hero,.secao{position:relative;overflow:clip}
+.hero>.wrap,.secao>.wrap{position:relative;z-index:1}
+.deco{position:absolute;inset:0;pointer-events:none;z-index:0}
+.deco>*{position:absolute;opacity:var(--deco-op);animation:flutua 9s ease-in-out infinite alternate}
+.deco>*:nth-child(2n){animation-duration:12s;animation-direction:alternate-reverse}
+.deco>*:nth-child(3n){animation-duration:15s}
+@keyframes flutua{from{transform:translate3d(0,0,0)}to{transform:translate3d(10px,-18px,0)}}
+.bola{border-radius:50%;background:var(--c)}
+.anel{border-radius:50%;border:var(--e,18px) solid var(--c)}
+.pontos{
+  background-image:radial-gradient(var(--c) 2.6px,transparent 3px);
+  background-size:20px 20px;border-radius:12px;
+}
+.listras{
+  background:repeating-linear-gradient(-45deg,var(--c) 0 10px,transparent 10px 24px);
+  border-radius:14px;
+}
+
+.status-estagio{
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;
+  text-decoration:none;border-radius:20px;padding:22px 24px;
+  background:var(--salvia);color:#07281a;
+  box-shadow:0 14px 34px -16px rgba(47,181,122,.85);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.status-estagio:hover{transform:translateY(-3px);box-shadow:0 20px 40px -16px rgba(47,181,122,.95)}
+.status-estagio .sinal{position:relative;width:18px;height:18px;border-radius:50%;background:#07281a}
+.status-estagio .sinal::after{
+  content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #07281a;
+  animation:onda 2s var(--ease) infinite;
+}
+@keyframes onda{from{transform:scale(.6);opacity:1}to{transform:scale(1.6);opacity:0}}
+.status-estagio small{display:block;font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.status-estagio strong{display:block;font-size:clamp(26px,2.6vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:2px 0 4px}
+.status-estagio span.det{display:block;font-size:16px;font-weight:600}
+.status-estagio .seta{
+  display:grid;place-items:center;width:46px;height:46px;border-radius:50%;
+  background:#07281a;color:var(--salvia);font-size:20px;
+  transition:transform .25s var(--ease);
+}
+.status-estagio:hover .seta{transform:translateX(4px)}
+
 .revela{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .revela.visivel{opacity:1;transform:none}
 
@@ -442,10 +488,17 @@ footer a:hover{color:var(--titulo)}
   .fila .estado{grid-column:2;justify-self:start}
   .fato.largo{flex-direction:column;align-items:flex-start}
   .fato.largo span{text-align:left}
+  .deco .pontos,.deco .listras{display:none}
+  .deco>*{opacity:calc(var(--deco-op) * .5)}
+  .ficha{font-size:14.5px}
+  .ficha dd{font-size:15px}
+  .ficha div{grid-template-columns:18px 82px 1fr}
+  .status-estagio{padding:18px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .deco>*{animation:none!important}
   .revela{opacity:1;transform:none}
   .cartao{transform:none!important}
   .linha-tempo::before{transform:none!important}
@@ -487,9 +540,16 @@ footer a:hover{color:var(--titulo)}
 
 <main id="conteudo">
   <section class="hero" id="topo">
+    <div class="deco" aria-hidden="true">
+      <span class="bola" style="--c:var(--ambar);width:340px;height:340px;right:-120px;top:-110px"></span>
+      <span class="anel" style="--c:var(--ceu);--e:22px;width:200px;height:200px;left:-90px;bottom:60px"></span>
+      <span class="pontos" style="--c:var(--coral);width:200px;height:140px;left:44%;top:40px"></span>
+      <span class="listras" style="--c:var(--salvia);width:240px;height:80px;right:6%;bottom:30px"></span>
+      <span class="bola" style="--c:var(--coral);width:70px;height:70px;left:53%;bottom:150px"></span>
+    </div>
     <div class="wrap">
       <div>
-        <p class="ola revela">aberto a estágio em desenvolvimento</p>
+        <p class="rotulo revela" style="--cor:var(--coral)"><i></i>Portfólio · Brasília-DF</p>
         <h1 class="revela"><span>Enzo</span><span class="seg">Noronha</span></h1>
         <p class="cargo revela">Desenvolvedor em formação em Brasília, construindo carreira em <strong>Java backend</strong> para sistemas corporativos.</p>
         <div class="acoes revela">
@@ -498,6 +558,15 @@ footer a:hover{color:var(--titulo)}
         </div>
       </div>
       <div class="painel">
+        <a class="status-estagio revela" href="#contato">
+          <span class="sinal" aria-hidden="true"></span>
+          <span>
+            <small>status</small>
+            <strong>Aberto a estágio</strong>
+            <span class="det">em desenvolvimento e TI · Brasília-DF</span>
+          </span>
+          <span class="seta" aria-hidden="true">→</span>
+        </a>
         <dl class="bloco ficha revela">
           <div style="--c:var(--ceu)"><i></i><dt>curso</dt><dd>ADS · UniCEUB</dd></div>
           <div style="--c:var(--coral)"><i></i><dt>trabalho</dt><dd>Escola Castelinho da Criança</dd></div>
@@ -526,6 +595,11 @@ footer a:hover{color:var(--titulo)}
   </section>
 
   <section class="secao sobre" id="sobre">
+    <div class="deco" aria-hidden="true">
+      <span class="pontos" style="--c:var(--ceu);width:200px;height:120px;left:-130px;bottom:-10px"></span>
+      <span class="bola" style="--c:var(--coral);width:260px;height:260px;right:-130px;bottom:-110px"></span>
+      <span class="listras" style="--c:var(--ambar);width:180px;height:70px;right:34%;top:28px"></span>
+    </div>
     <div class="wrap">
       <div class="texto">
         <p class="rotulo revela" style="--cor:var(--coral)"><i></i>Sobre</p>
@@ -545,6 +619,12 @@ footer a:hover{color:var(--titulo)}
   </section>
 
   <section class="secao" id="projetos">
+    <div class="deco" aria-hidden="true">
+      <span class="anel" style="--c:var(--salvia);--e:26px;width:280px;height:280px;right:-110px;top:30px"></span>
+      <span class="pontos" style="--c:var(--ambar);width:240px;height:160px;left:-60px;top:42%"></span>
+      <span class="bola" style="--c:var(--ceu);width:120px;height:120px;right:4%;bottom:6%"></span>
+      <span class="listras" style="--c:var(--coral);width:200px;height:70px;left:30%;top:60px"></span>
+    </div>
     <div class="wrap">
       <div class="cabeca">
         <div>
@@ -612,6 +692,11 @@ footer a:hover{color:var(--titulo)}
   </section>
 
   <section class="secao construcao" id="construcao">
+    <div class="deco" aria-hidden="true">
+      <span class="bola" style="--c:var(--salvia);width:300px;height:300px;left:-150px;bottom:-120px"></span>
+      <span class="pontos" style="--c:var(--coral);width:200px;height:140px;right:-30px;top:30px"></span>
+      <span class="anel" style="--c:var(--ambar);--e:14px;width:110px;height:110px;left:22%;top:50px"></span>
+    </div>
     <div class="wrap">
       <div class="lado">
         <p class="rotulo revela" style="--cor:var(--salvia)"><i></i>Em construção</p>
@@ -665,6 +750,11 @@ footer a:hover{color:var(--titulo)}
   </section>
 
   <section class="secao" id="formacao">
+    <div class="deco" aria-hidden="true">
+      <span class="listras" style="--c:var(--ceu);width:260px;height:90px;right:5%;top:56px"></span>
+      <span class="bola" style="--c:var(--ambar);width:90px;height:90px;left:3%;bottom:40px"></span>
+      <span class="pontos" style="--c:var(--salvia);width:180px;height:120px;right:-30px;bottom:20px"></span>
+    </div>
     <div class="wrap">
       <div class="cabeca">
         <div>
